@@ -1,0 +1,3 @@
+# Images Mike has approved under the standing image policy, one path or glob per line.
+# Waiting for Mike's approval: example/icon.svg, a plain white circle and stem on the example's
+# green, drawn as code by Claude. To approve it, add the line: example/icon.svg

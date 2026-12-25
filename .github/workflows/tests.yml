@@ -1,0 +1,26 @@
+name: Tests
+
+# Runs on every pull request and push to main. The Release workflow calls it too,
+# so a release is never tagged unless every test passes.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Engine, share text and quiz check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Check the example quiz
+        run: node lores-core/check-quiz.js
+        working-directory: example

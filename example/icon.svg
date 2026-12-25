@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ThistleLore icon">
+  <rect width="64" height="64" rx="14" fill="#2f6b4f"/>
+  <circle cx="32" cy="24" r="11" fill="#fff"/>
+  <path d="M32 35 V54 M32 44 L23 38 M32 47 L41 41" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
