@@ -45,7 +45,7 @@ You can do all of this yourself, or ask Claude Code to do any step.
 5. **Write the questions** in `quiz.js`: 15 of them, five per tier, four options each, short enough to read aloud. Give each one a one-sentence fact and its sources. Change the name, intro, caption, address, year, color, tiers and score titles at the top. Delete the example's notice, or write your own, such as "A fan-made game. Not affiliated with or endorsed by …". `docs/QUIZ_FORMAT.md` explains every field.
 6. **Check the sources.** Open every source link and confirm the page supports both the answer and the fact. Write down the date and what you found in `docs/sources.md`. If a link is dead or doesn't support the answer, find a better source of the same quality.
 7. **Run the check.** In Terminal, in the game's folder: `node lores-core/check-quiz.js`. It says "is ready", or lists each problem and the question it is in.
-8. **Make an icon.** Replace `icon.svg` with the game's own simple icon. No team or company logos, marks or uniform designs, and no pictures of real people.
+8. **Make an icon.** Replace `icon.svg` with the game's own simple icon. No team or company logos, marks or uniform designs, and no pictures of real people. Once you approve it, list it in the game's `.claude/approved-images.txt` (one line: `icon.svg`), as the image policy asks.
 9. **Play it.** Double-click `index.html` and play it through, on a phone too if you can.
 10. **Add the repo files.** Copy `LICENSE` and `LICENSE-CONTENT` from LoresCore into the game folder. Make a `.github/workflows` folder and copy both files from LoresCore's `templates/` into it. Write a short `README.md` that says what the game is and that code is under MIT and content under CC BY 4.0.
 11. **Publish it** (steps below).
@@ -59,7 +59,7 @@ You can do all of this yourself, or ask Claude Code to do any step.
 4. On github.com, open the new repo, then **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick **main** and **/ (root)**, and click **Save**. After a minute or two the game is at `https://areflectionofyou.github.io/RiverLore/`.
 5. Still in **Settings**, open **Actions > General**. Under **Workflow permissions**, tick **Allow GitHub Actions to create and approve pull requests** and click **Save**. This one-time setting lets the weekly update open its pull request.
 
-From then on, when LoresCore has a new release, the game gets a pull request called "Update LoresCore to …" within a week. Nothing changes until you merge it. See `docs/UPDATING.md`.
+From then on, when LoresCore has a new release, the game gets a pull request called "Update LoresCore to …" within a week. Nothing changes until you merge it. One catch: GitHub pauses the weekly check in a repo with no commits for 60 days, and emails you first. Switch it back on with **Actions > Update LoresCore > Enable workflow**, or click **Run workflow** there after each LoresCore release. See `docs/UPDATING.md`.
 
 ### The naming rule
 

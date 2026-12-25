@@ -222,6 +222,7 @@
         status.replaceChildren(el('p', { text: message }), box);
         box.focus();
         box.select();
+        box.setSelectionRange(0, box.value.length); // iPhones ignore select() on a read-only box
       }
 
       function copy() {

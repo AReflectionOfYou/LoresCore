@@ -8,6 +8,10 @@ name: Update LoresCore
 # It needs no secrets: LoresCore is public, and the pull request is opened with this repo's own
 # token. One setting is needed once: Settings > Actions > General > Workflow permissions >
 # "Allow GitHub Actions to create and approve pull requests".
+#
+# GitHub pauses scheduled workflows in a public repo after 60 days with no commits, and emails
+# a warning first. To switch it back on: Actions > Update LoresCore > Enable workflow. Clicking
+# Run workflow by hand after a LoresCore release always works.
 on:
   schedule:
     - cron: '0 14 * * 1' # Mondays, 14:00 UTC
@@ -56,7 +60,7 @@ jobs:
           LATEST: ${{ steps.check.outputs.latest }}
           CURRENT: ${{ steps.check.outputs.current }}
           BRANCH: ${{ steps.check.outputs.branch }}
-          BASE: ${{ github.event.repository.default_branch }}
+          BASE: ${{ github.ref_name }}
         run: |
           gh release download "v$LATEST" --repo "$CORE_REPO" --pattern lores-core.zip
           rm -rf "$CORE_DIR"

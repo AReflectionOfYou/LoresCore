@@ -151,6 +151,9 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px sol
 .lore-square-right { background: #2e8b47; color: #fff; }
 .lore-square-missed { background: var(--lore-missed); border: 2px dashed var(--lore-line); }
 .lore-actions { display: grid; gap: 0.625rem; }
+@media (max-width: 23rem) {
+  .lore-row { grid-template-columns: 1fr; gap: 0.25rem; }
+}
 .lore-status p { margin: 0.75rem 0 0.5rem; }
 .lore-share-text {
   width: 100%; font: inherit; font-size: 1rem; padding: 0.5rem;

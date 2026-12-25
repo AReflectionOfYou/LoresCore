@@ -91,6 +91,17 @@ test('every question needs the required number of https links', () => {
   assertProblem((q) => { q.linkedSources = 2; }, /this quiz needs 2/);
 });
 
+test('two sources with the same web address count once', () => {
+  assertProblem((q) => {
+    q.linkedSources = 2;
+    q.questions[0].sources = [{ name: 'Page', url: 'https://example.org/a' }, { name: 'Same page', url: 'https://example.org/a' }];
+  }, /Question 1 \(knob\): source 2 has the same web address as source 1/);
+});
+
+test('an option written as a number is explained', () => {
+  assertProblem((q) => { q.questions[4].options[2] = 2; }, /Question 5 \(stoplight\): option 3 must be written in quotes/);
+});
+
 test('a source without a web address is fine when no links are required', () => {
   assert.deepEqual(problemsAfter((q) => {
     q.linkedSources = 0;

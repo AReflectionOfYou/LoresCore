@@ -19,6 +19,10 @@ Every game has an **Update LoresCore** workflow, copied from `templates/update-l
 
 To check right away instead of waiting for Monday: open the game repo on github.com, then **Actions > Update LoresCore > Run workflow**.
 
+**A quiet game's weekly check pauses after 60 days.** GitHub turns off scheduled workflows in a public repo that has had no commits for 60 days, and emails a warning first. A finished Lore game rarely changes, so expect this. To switch it back on: open the game repo on github.com, then **Actions > Update LoresCore > Enable workflow**. Or, after each LoresCore release, click **Run workflow** in each game; that always works.
+
+The update pull request won't show the **Quiz check** running, because GitHub doesn't start workflows for pull requests opened by a workflow. The update workflow runs the check itself and puts the result in the pull request's description.
+
 To take the update: open the pull request and read the notes. In GitHub Desktop, switch to the pull request's branch, then **Repository > Show in Finder**, and double-click `index.html` to play the game through. Then click **Merge pull request** on github.com.
 
 ## One-time setup in each game repo

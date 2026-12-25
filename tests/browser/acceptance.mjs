@@ -99,7 +99,7 @@ try {
   }
 
   // 2. Every screen, at phone sizes, in light and dark.
-  for (const [w, h] of [[360, 640], [375, 667], [390, 844]]) {
+  for (const [w, h] of [[320, 568], [360, 640], [375, 667], [390, 844]]) {
     for (const scheme of ['light', 'dark']) {
       const dir = makeCopy(); copies.push(dir);
       const page = await newPage({ width: w, height: h }, scheme);
@@ -115,6 +115,10 @@ try {
       await answer(page, false);
       if (w === 375) await shot(page, `answered-wrong-${scheme}`);
       check(`${tag}: no sideways scrolling after an answer`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      await page.click('.lore-feedback .lore-primary');
+      for (let i = 1; i < 15; i++) { await answer(page, i % 3 === 0); await page.click('.lore-feedback .lore-primary'); }
+      check(`${tag}: no sideways scrolling on the results`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      if (w === 320) await shot(page, `results-320-${scheme}`);
       await page.context().close();
     }
   }

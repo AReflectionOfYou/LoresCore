@@ -118,7 +118,10 @@ function checkQuiz(quiz) {
 
     var options = Array.isArray(q.options) ? q.options : [];
     if (options.length !== OPTIONS) say('it has ' + options.length + ' option' + (options.length === 1 ? '' : 's') + '; every question needs ' + OPTIONS + '.');
-    if (!options.every(isText)) say('one of its options is empty.');
+    options.forEach(function (o, i) {
+      if (typeof o !== 'string') say('option ' + (i + 1) + ' must be written in quotes, as text, such as \'' + o + '\'.');
+      else if (!isText(o)) say('option ' + (i + 1) + ' is empty.');
+    });
     var trimmed = options.map(function (o) { return String(o).trim().toLowerCase(); });
     trimmed.forEach(function (o, i) {
       if (trimmed.indexOf(o) !== i) say('two options are the same: "' + options[i] + '".');
@@ -132,14 +135,16 @@ function checkQuiz(quiz) {
 
     var sources = Array.isArray(q.sources) ? q.sources : [];
     if (sources.length === 0) say('it has no sources. Every question needs at least one.');
-    var links = 0;
+    var urls = {};
     sources.forEach(function (s, i) {
       if (!s || !isText(s.name)) say('source ' + (i + 1) + ' has no name.');
       if (s && s.url !== undefined) {
-        if (isText(s.url) && /^https:\/\/[^\s]+$/.test(s.url)) links += 1;
-        else say('source ' + (i + 1) + '\u2019s web address must start with https://.');
+        if (!isText(s.url) || !/^https:\/\/[^\s]+$/.test(s.url)) say('source ' + (i + 1) + '\u2019s web address must start with https://.');
+        else if (urls[s.url]) say('source ' + (i + 1) + ' has the same web address as source ' + urls[s.url] + '.');
+        else urls[s.url] = i + 1;
       }
     });
+    var links = Object.keys(urls).length;
     if (links < linked) say('it has ' + links + ' https link' + (links === 1 ? '' : 's') + '; this quiz needs ' + linked + ' (linkedSources).');
   });
 
