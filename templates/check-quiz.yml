@@ -1,0 +1,22 @@
+name: Quiz check
+
+# Copy this file into a Lore game's repo at .github/workflows/check-quiz.yml.
+# On every pull request and push to main it runs the LoresCore quiz check on quiz.js,
+# and the check fails with a plain list of problems if anything is wrong.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node lores-core/check-quiz.js

@@ -1,0 +1,12 @@
+{
+  "name": "lores-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The shared engine for the Lore trivia games.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "vendor-example": "node tools/vendor-example.js",
+    "check-example": "node lores-core/check-quiz.js example"
+  }
+}
