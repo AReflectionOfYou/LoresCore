@@ -100,13 +100,13 @@ The model is `Collegeville/FablesCore`, the shared framework for Mike's Fables p
 
 ## Done checklist
 
-- [ ] All acceptance tests pass (say which were run and how).
-- [ ] README updated for anything a user or maintainer needs to know.
-- [ ] Nothing committed that breaks a standing policy.
-- [ ] Any git steps for Mike given as GitHub Desktop actions.
-- [ ] Outcome section added at the bottom of this spec.
-- [ ] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
-- [ ] Version 0.1.0 released, so PurpleLore can be built on it.
+- [x] All acceptance tests pass (say which were run and how).
+- [x] README updated for anything a user or maintainer needs to know.
+- [x] Nothing committed that breaks a standing policy.
+- [x] Any git steps for Mike given as GitHub Desktop actions.
+- [x] Outcome section added at the bottom of this spec.
+- [x] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
+- [x] Version 0.1.0 released, so PurpleLore can be built on it.
 
 ## Outcome
 
@@ -131,7 +131,7 @@ The model is `Collegeville/FablesCore`, the shared framework for Mike's Fables p
 3. Run in the browser check: the copied text matches the shape exactly, and a unit test confirms it holds no question, option, answer or fact.
 4. Run in `tests/check-quiz.test.js`: deleting an option from the example's mill question fails with "Question 7 (mill): it has 3 options; every question needs 4."
 5. Run in `tests/repo.test.js`, which also rejects "ThistleLore" and "Thistle Hollow" in `lores-core/`.
-6. The release: see below.
+6. Run on GitHub after merge: the Release workflow passed its tests and published v0.1.0 with `lores-core.zip` attached, at <https://github.com/AReflectionOfYou/LoresCore/releases/tag/v0.1.0>.
 7. Run in `tests/repo.test.js`.
 
 `npm test` passes 36 tests, locally and on GitHub. `node tests/browser/acceptance.mjs` passes 69 checks: phones from 320 to 390 wide, light and dark, keyboard, copy, share and the blocked-clipboard fallback.
