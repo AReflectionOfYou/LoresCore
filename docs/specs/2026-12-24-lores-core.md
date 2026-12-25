@@ -107,3 +107,46 @@ The model is `Collegeville/FablesCore`, the shared framework for Mike's Fables p
 - [ ] Outcome section added at the bottom of this spec.
 - [ ] Reviewer run on the branch; anything serious fixed and the reviewer run once more; its final report saved in `docs/reviews/` and its verdict given to Mike.
 - [ ] Version 0.1.0 released, so PurpleLore can be built on it.
+
+## Outcome
+
+**December 24, 2026.** All nine deliverables are built and merged.
+
+- **Engine:** `lores-core/lores.js` is a plain script, not a module, so games open from Finder by double-click. Questions are played tier by tier, and the results show one row per tier. After an answer, right and wrong are marked with ✓ and ✗ and the words "Right answer" and "Your answer", not color alone. Focus moves to each new question and to the verdict, so a screen reader announces them.
+- **Quiz format:** `tier` is 1, 2 or 3, and `answer` is the option's text, written exactly. `docs/QUIZ_FORMAT.md` documents every field.
+- **Quiz check:** it checks everything deliverable 4 lists. It also checks:
+  - the name is one word ending in "Lore";
+  - the caption is under 400 characters, so Start stays on a phone screen;
+  - the color is dark enough for white button text;
+  - each web address starts with `https://` and isn't repeated.
+- **Example:** ThistleLore, about Thistle Hollow, an invented town. It is online at <https://areflectionofyou.github.io/LoresCore/example/>.
+- **Templates:** besides the update workflow, `templates/check-quiz.yml` gives each game its quiz check on every pull request, which PurpleLore needs.
+- **Additions not in the spec:** `docs/UPDATING.md` and `tools/vendor-example.js`.
+- **Image:** Mike approved `example/icon.svg` on December 24, 2026.
+
+**Acceptance tests:**
+
+1. Run in headless Chromium from the `file://` address, which is what a double-click opens. Not yet tried by double-clicking in Finder.
+2. Run in the browser check, on an edited copy of `quiz.js`.
+3. Run in the browser check: the copied text matches the shape exactly, and a unit test confirms it holds no question, option, answer or fact.
+4. Run in `tests/check-quiz.test.js`: deleting an option from the example's mill question fails with "Question 7 (mill): it has 3 options; every question needs 4."
+5. Run in `tests/repo.test.js`, which also rejects "ThistleLore" and "Thistle Hollow" in `lores-core/`.
+6. The release: see below.
+7. Run in `tests/repo.test.js`.
+
+`npm test` passes 36 tests, locally and on GitHub. `node tests/browser/acceptance.mjs` passes 69 checks: phones from 320 to 390 wide, light and dark, keyboard, copy, share and the blocked-clipboard fallback.
+
+**Reviewer:** run twice. The first verdict was "merge after small fixes", and those fixes were made:
+
+- documented that GitHub pauses a quiet game's weekly check after 60 days;
+- the iPhone copy fallback;
+- results on 320-pixel-wide screens;
+- repeated source links;
+- clearer messages.
+
+The final report is in `docs/reviews/2026-12-24-first-version.md`.
+
+**Not done or left open:**
+
+- Testing on a real iPhone, VoiceOver and Finder.
+- Starting updates in every game at release time, which needs a stored token. It was left out per the spec.
